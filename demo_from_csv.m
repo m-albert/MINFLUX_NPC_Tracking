@@ -27,10 +27,13 @@
     %    return;
     %end
     
-    data_folder = "/Volumes/scu/04_Image_Analysis/Projects/pyMINFLUX/Test Data/Nup data for particle averaging/Cy3b/3D/FOV3_NucleusUnderside/";
+    %data_folder = "/Volumes/scu/04_Image_Analysis/Projects/pyMINFLUX/Test Data/Nup data for particle averaging/Cy3b/3D/FOV3_NucleusUnderside/";
+    data_folder = "/Volumes/scu/04_Image_Analysis/Projects/pyMINFLUX/Test Data/Nup data for particle averaging/ATTO655/3D/Small FOV";
+
     %file_npc = "260528-100809_minflux3D_Nup96-GFP_sdAb1-400_F3LBCy3b-0-1nM_2-5exc.mat";
     %file_npc = "260508-164250_minflux3D_Nup96-GFP_sdAb1-400_F3ATTO655-0-1nM_8exc.mat";
-    file_npc = "260528-100809_minflux3D_Nup96-GFP_sdAb1-400_F3LBCy3b-0-1nM_2-5exc_FILTERED.csv";
+    %file_npc = "260528-100809_minflux3D_Nup96-GFP_sdAb1-400_F3LBCy3b-0-1nM_2-5exc_FILTERED.csv";
+    file_npc = "260508-164250_minflux3D_Nup96-GFP_sdAb1-400_F3ATTO655-0-1nM_8exc_FILTERED.csv";
 
     %data_folder = "./data/";
     %file_npc = "MINFLUX Nuclear Pore Raw Data.mat";
@@ -172,3 +175,6 @@
     fprintf('\n');
     NPC_trafficking_visualizationUI(cluster_data, track_data);
 
+    %% Display additional clustering summary plots
+    plot_cluster_height_histogram(cluster_data);
+    plot_trace_average_localizations_3D(cluster_data);
