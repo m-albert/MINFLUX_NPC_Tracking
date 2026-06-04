@@ -75,19 +75,17 @@ function semi_automated_clustering(data, RIMF, dbscan_eps, dbscan_minPts)
         fig = findobj( 'Type', 'Figure', 'Number', 900);
     end
 
-    %ax = findall(fig,'type','axes');
-    %cla(ax);
     ax = gca;
+    cla(ax);
+    hold(ax, 'off');
     
-    % Plot initial clustering
-    scatter3(ax, loc_nm(:, 1), loc_nm(:, 2), loc_nm(:, 3), [], cid_all, '.');
-    axis equal;
-    view(2);    % display as X-Y view
-    xlabel('X');
-    ylabel('Y');
-    zlabel('Z');
-    title('scatter plot of NPC Loc data');
-    hold on;
+    % Plot initial clustering in XY for manual ROI editing
+    scatter(ax, loc_nm(:, 1), loc_nm(:, 2), [], cid_all, '.');
+    axis(ax, 'equal');
+    xlabel(ax, 'X');
+    ylabel(ax, 'Y');
+    title(ax, 'scatter plot of NPC Loc data');
+    hold(ax, 'on');
     
     % Initialize cluster data
     cluster_data = struct('ROI', {}, 'cluster_ID', {}, 'loc_nm', {});
@@ -155,7 +153,7 @@ function semi_automated_clustering(data, RIMF, dbscan_eps, dbscan_minPts)
             loc_nm_track = loc_nm_track * 1e9;
         end
         loc_nm_track(:, 3) = loc_nm_track(:, 3) * RIMF;
-        scatter3(ax, loc_nm_track(:, 1), loc_nm_track(:, 2), loc_nm_track(:, 3), 'r.');
+        plot(ax, loc_nm_track(:, 1), loc_nm_track(:, 2), 'r.');
 
     end
 
