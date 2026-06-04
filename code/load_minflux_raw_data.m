@@ -64,6 +64,14 @@ function filter_result = load_minflux_raw_data (minfluxRawDataPath, cfr_range, e
     tim = data.tim(vld);
     trace_ID = unique(tid);
     trace_length = arrayfun(@(x) sum(tid==x), trace_ID);
+
+    % print length for debugging
+    %fprintf('  size(data.cfr) = [%s]\n', sprintf('%d ', size(data.cfr)));
+    %fprintf('  size(data.dcr) = [%s]\n', sprintf('%d ', size(data.dcr)));
+    %fprintf('  size(data.efo) = [%s]\n', sprintf('%d ', size(data.efo)));
+    %fprintf('  size(vld) = [%s]\n', sprintf('%d ', size(vld)));
+    %fprintf(size(vld))
+
     % in earlier version of MINFLUX raw data format, certain attributes are nested under itr
     if abberior_format      
         loc = squeeze(data.itr.loc(vld, end, :));
@@ -71,18 +79,24 @@ function filter_result = load_minflux_raw_data (minfluxRawDataPath, cfr_range, e
         efo = data.itr.efo(vld, :);
         dcr = data.itr.dcr(vld, end);
     else
-        loc = squeeze(data.loc(vld, end, :));
-        cfr = data.cfr(vld, :);
-        efo = data.efo(vld, :);
+        %loc = squeeze(data.loc(vld, end, :));
+        loc = squeeze(data.loc(vld, :));
+        %cfr = data.cfr(vld, :);
+        cfr = data.cfr(:, vld).';
+        %efo = data.efo(vld, :);
+        efo = data.efo(:, vld).';
         dcr = data.dcr(vld, end);
     end
     
     % in earlier version of MINFLUX raw data format, cfr and efo values
     % were not always stored in the last iteration. (before 2024 May)
-    [~, idx] = max(nansum(cfr)); %#ok<NANSUM>
-    cfr = cfr(:, idx);
-    [~, idx] = max(nansum(efo)); %#ok<NANSUM>
-    efo = efo(:, idx);
+    %[~, idx] = max(nansum(cfr)); %#ok<NANSUM>
+    %cfr = cfr(:, idx);
+
+    %[~, idx] = max(nansum(efo)); %#ok<NANSUM>
+    %efo = efo(:, idx);
+
+
 
     %% create dialog to get user input: range of CFR, EFO, DCR, and track length, whether to compare using trace-wise mean value
     if nargin <= 1
@@ -126,9 +140,12 @@ function filter_result = load_minflux_raw_data (minfluxRawDataPath, cfr_range, e
     %filter_trace_mean = true;
     if do_trace_mean
         % filter entire trace by trace-wise mean value: cfr, efo
-        cfr_mean = arrayfun(@(x) mean(cfr(tid==x,:)), trace_ID);
-        efo_mean = arrayfun(@(x) mean(efo(tid==x,:)), trace_ID);
-        dcr_mean = arrayfun(@(x) mean(dcr(tid==x,:)), trace_ID);
+        %cfr_mean = arrayfun(@(x) mean(cfr(tid==x,:)), trace_ID);
+        %efo_mean = arrayfun(@(x) mean(efo(tid==x,:)), trace_ID);
+        %dcr_mean = arrayfun(@(x) mean(dcr(tid==x,:)), trace_ID);
+        cfr_mean = arrayfun(@(x) mean(cfr(tid==x)), trace_ID);
+        efo_mean = arrayfun(@(x) mean(efo(tid==x)), trace_ID);
+        dcr_mean = arrayfun(@(x) mean(dcr(tid==x)), trace_ID);
         TF_trace_cfr = cfr_mean>=cfr_range(1) & cfr_mean<=cfr_range(2);
         TF_trace_efo = efo_mean>=efo_range(1) & efo_mean<=efo_range(2);
         TF_trace_dcr = dcr_mean>=dcr_range(1) & dcr_mean<=dcr_range(2);
