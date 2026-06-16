@@ -177,4 +177,26 @@
 
     %% Display additional clustering summary plots
     plot_cluster_height_histogram(cluster_data);
+    save_cluster_data_to_csv(cluster_data, data_folder);
     plot_trace_average_localizations_3D(cluster_data);
+
+    %% Print fitted cluster summary statistics
+    height_values = vertcat(cluster_data.height);
+    height_values = height_values(isfinite(height_values));
+    diameter_values = vertcat(cluster_data.diameter);
+    diameter_values = diameter_values(isfinite(diameter_values));
+
+    fprintf('\n  - fitted cluster summary statistics:\n');
+    print_cluster_summary_stats('height', height_values);
+    print_cluster_summary_stats('diameter', diameter_values);
+
+function print_cluster_summary_stats(metric_name, values)
+    if isempty(values)
+        fprintf('       %s: no finite values available.\n', metric_name);
+        return;
+    end
+
+    quartiles = prctile(values, [25, 75]);
+    fprintf('       %s: mean = %.2f nm, std = %.2f nm, median = %.2f nm, IQR = %.2f nm (n = %d)\n', ...
+        metric_name, mean(values), std(values), median(values), diff(quartiles), numel(values));
+end
